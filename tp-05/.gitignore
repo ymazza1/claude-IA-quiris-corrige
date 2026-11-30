@@ -1,0 +1,8 @@
+bin/
+obj/
+__pycache__/
+.pytest_cache/
+.venv/
+sortie/
+base/lumen.db
+TestResults/

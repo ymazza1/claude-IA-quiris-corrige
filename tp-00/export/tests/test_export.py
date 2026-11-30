@@ -7,8 +7,8 @@ def lire(chemin):
 
 def test_exporte_une_ligne_par_ligne_de_commande(base_demo, tmp_path):
     sortie = tmp_path / "import.csv"
-    assert exporter(str(base_demo), str(sortie)) == 6
-    assert len(lire(sortie)) == 1 + 6
+    assert exporter(str(base_demo), str(sortie)) == 7
+    assert len(lire(sortie)) == 1 + 7
 
 
 def test_le_fichier_commence_par_l_entete_du_nouvel_erp(base_demo, tmp_path):

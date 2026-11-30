@@ -14,7 +14,7 @@ INSERT INTO article (reference, libelle, prix_ht, poids_kg, eco_participation, t
 INSERT INTO commande (numero, date_commande, client_id, canal, livraison_domicile,
                       total_ht, eco_participation, frais_livraison, total_tva, total_ttc) VALUES
     (1001, '2026-03-14', 1, 'WEB', 0, 58.17, 0.25, 4.90, 12.66, 75.98),
-    (1002, '2026-03-15', 2, 'MAGASIN', 1, 743.88, 8.50, 59.00, 162.28, 973.66),
+    (1002, '2026-03-15', 2, 'MAGASIN', 1, 777.21, 8.75, 59.00, 168.99, 1013.95),
     (1003, '2026-03-20', 3, 'WEB', 0, 505.09, 8.25, 79.90, 118.65, 711.89);
 
 INSERT INTO ligne_commande (numero_commande, reference_article, quantite, prix_unitaire_ht, remise) VALUES
@@ -22,5 +22,6 @@ INSERT INTO ligne_commande (numero_commande, reference_article, quantite, prix_u
     (1001, 'COU-LIN', 2, 12.42, 0),
     (1002, 'CAN-OSLO', 1, 699.17, 0),
     (1002, 'COU-LIN', 4, 12.42, 0.10),
+    (1002, 'LAM-SOL', 1, 33.33, 0),
     (1003, 'BIB-ARC', 2, 249.17, 0),
     (1003, 'LAM-SOL', 1, 33.33, 0);
