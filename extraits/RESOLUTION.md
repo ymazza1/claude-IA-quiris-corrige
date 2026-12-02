@@ -16,6 +16,13 @@ doit contenir, pour le débrief.
 > des règles de remise. Contraintes : ne rien inventer, citer la ligne de chaque règle, signaler les ambiguïtés.
 > Format : un tableau « condition | taux | ligne », puis la liste des cas non couverts.
 
+### Relance utile à montrer
+
+> Avant de répondre, pose-moi les questions dont tu as besoin, et dis-moi ce que tu ne sais pas.
+
+Claude demande en général : le type de client attendu, la période des soldes, l'arrondi voulu. Ce sont les ambiguïtés
+qu'on retrouve en « cas non couverts ».
+
 ### Règles attendues
 
 | Condition | Effet |
@@ -79,6 +86,12 @@ vérifier une affirmation par le groupe (par exemple le comportement de `EOMONTH
 
 Met à jour le prix des articles existants, crée les autres. Risques : libellé avec apostrophe → SQL cassé (concaténation),
 ligne vide → `champs(2)` hors limites, aucune gestion d'erreur ni transaction (import à moitié fait), pas d'`Option Explicit`.
+
+### Pour aller plus loin : un Projet « Migration ERP »
+
+Créer un Projet dans claude.ai, déposer les quatre extraits (et, en entreprise, la documentation de l'éditeur, le schéma)
+dans sa base de connaissances, ajouter l'instruction « tu es analyste de migration ; cite toujours le fichier et la ligne ».
+Montrer qu'une nouvelle conversation du Projet connaît déjà les extraits sans les recoller.
 
 ### Bonus « votre code »
 

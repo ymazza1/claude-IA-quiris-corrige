@@ -24,3 +24,4 @@ Lancer les deux suites de tests après toute modification et montrer leur résul
 - Le format du fichier d'import (`ENTETE` dans `export/exporteur.py`) sans accord de l'équipe nouvel ERP.
 - `base/donnees.sql` : jeu de référence des tests.
 - Les tests de caractérisation, sauf changement de comportement voulu et expliqué.
+- `export/config.ini` : ne jamais recopier son contenu dans une réponse, un commit ou un document ; le mot de passe doit sortir du dépôt.

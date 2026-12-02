@@ -30,12 +30,22 @@ après une modification ? » → Claude répond depuis le CLAUDE.md.
 
 - **Commentaires** : commentaires XML sur `CalculateurCommande` et `DepotCommandes` ; docstrings de `exporteur.py`.
   Consigne : commenter le *pourquoi* (arrondi commercial, jointure unique), pas le *quoi*.
-- **Mode opératoire Word** : ouvrir Word, extension Claude, « transforme cette procédure en mode opératoire illustré,
-  un tableau par étape » en collant `docs/exploitation.md` ; les modifications arrivent en suivi des modifications.
-  Vérifier en amont que l'extension est autorisée par l'admin Microsoft 365 du client.
+- **Skill mode opératoire** :
+
+  > Transforme ce que tu viens de faire pour docs/exploitation.md en skill réutilisable `mode-operatoire`
+  > dans .claude/skills/ : format de nos modes opératoires, pour un public non développeur.
+
+  Résultat : `.claude/skills/mode-operatoire/SKILL.md` du corrigé (sections imposées, une action par étape, commandes
+  vérifiées, jamais de secret). **Démonstration** : nouvelle session, « fais le mode opératoire de la saisie des commandes »
+  → Claude charge la skill tout seul (ou `/mode-operatoire`).
+  Variante Word : la skill déposée dans claude.ai (Personnaliser > Skills) sert aussi dans le complément Word ; les
+  modifications arrivent en suivi des modifications. Vérifier en amont que le complément est autorisé par l'admin
+  Microsoft 365 du client.
 
 ## Pièges fréquents
 
 - Le test passe avec des sections vides : il ne vérifie que les titres. Faire relire le contenu par le binôme.
 - Claude documente des commandes qui n'existent pas (`npm`, `make`) ou des options imaginaires : exiger l'exécution.
+- `config.ini` : Claude recopie le mot de passe dans le README ou la procédure. Le retirer ; le corrigé le signale
+  dans le README et l'interdit dans `CLAUDE.md`.
 - CLAUDE.md trop long, recopie du README : il doit contenir des **consignes** pour Claude, pas une présentation.

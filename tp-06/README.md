@@ -37,6 +37,7 @@ flowchart LR
 | `commandes.Tests/` | tests xUnit du calcul |
 | `base/` | `schema.sql`, `donnees.sql`, `migrations/` |
 | `export/` | `exporteur.py` et ses tests (pytest) |
+| `export/config.ini` | paramètres d'envoi FTP ; contient un mot de passe : à sortir du dépôt |
 | `docs/` | cartographie, analyse d'évolution, procédure d'exploitation |
 
 Règles métier détaillées : `docs/cartographie.md`. Exploitation : `docs/exploitation.md`.

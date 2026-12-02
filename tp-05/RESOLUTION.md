@@ -2,11 +2,15 @@
 
 Démo live sur `apprenant/tp-05`. Au départ : `python -m pytest` → 2 rouges (`test_export_eco.py`) ; `dotnet test` → 4 rouges (`EcoParticipationTests`).
 
+**Avant** : `git switch -c tp-05`.
+
 ## Étape 1 — Analyse d'impact (mode plan)
 
 > Demande d'évolution : le nouvel ERP exige l'éco-participation de chaque ligne dans le fichier d'import.
 > Sans rien modifier, analyse l'impact : fichiers et tables touchés, risques (données existantes, format du fichier),
 > stratégie en étapes testables. Écris le résultat dans docs/evolution-eco.md.
+
+Mode Plan pour cette étape (sélecteur de mode), puis Manuel ou Modifs acceptées pour les étapes 2 et 3.
 
 **Résultat attendu** : `docs/evolution-eco.md` du corrigé. **Valider avec le groupe avant de continuer** : c'est le geste du TP.
 Points à faire ressortir : les commandes déjà en base (reprise), le changement de format pour l'équipe qui paramètre l'import.

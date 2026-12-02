@@ -51,3 +51,4 @@ flowchart LR
 - SQL construit par concaténation dans l'export (`reference = '...'`) ; une requête par ligne et par client (lent).
 - Branches `WEB` et `MAGASIN` de l'export copiées-collées ; un canal inconnu est ignoré avec un simple `print`.
 - Valeurs en dur : seuils, tarifs, taux de TVA de 20 % dans le C#.
+- **Secret dans le dépôt** : `export/config.ini` contient le mot de passe FTP d'envoi vers le nouvel ERP, en clair et versionné ; Claude l'a lu comme le reste. À sortir du dépôt (variable d'environnement ou coffre de secrets) et à changer.

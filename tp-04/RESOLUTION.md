@@ -3,6 +3,8 @@
 Démo live sur `apprenant/tp-04` dans Claude Code. Au départ : `python -m pytest` → 4 rouges (3 dans `test_tva`, 1 dans `test_performance` bonus) ;
 `dotnet test` → 13 rouges (`FraisLivraisonTests`).
 
+**Avant** : `git switch -c tp-04`, mode Manuel (ou Modifs acceptées, et relecture du diff ensuite).
+
 ## Étape 1 — Bug de TVA (Python)
 
 **Geste** : donner le ticket, pas la solution.
@@ -45,23 +47,40 @@ decimal port = FraisLivraison.Calculer(cmd.Canal, client.Zone, poids, ht, cmd.Li
 **Tests au vert** : `FraisLivraisonTests` (13 cas) ; `CalculateurCommandeTests` et `CaracterisationCommandesTests` restent verts :
 c'est le filet posé au tp-03.
 
-## Bonus — Requête N+1
+## Bonus — Requête N+1 et duplication
 
 > L'export lance une requête par ligne et par client. Remplace-les par une seule requête avec jointures.
 > test_performance.py doit passer.
 
 **Code** : `REQUETE_LIGNES` (jointure `commande` / `client` / `ligne_commande` / `article`), `formater_ligne` ; 1 seul `SELECT`.
 
-## Bonus — Duplication
+**Point de débrief — même résultat ?** La jointure interne ne se comporte pas comme le legacy sur un cas limite.
+Vérifié : avec une ligne de commande dont l'article a été supprimé, le legacy **plante** (`TypeError: 'NoneType' object is not
+subscriptable`) ; le corrigé exporte **7 lignes sur 8 sans rien signaler**. Les tests sont verts dans les deux cas : aucun ne
+couvre ce cas. C'est la slide « Optimiser : une requête au lieu de N+1 ». Question au groupe : lequel des deux comportements
+veut-on ? (Ni l'un ni l'autre : une erreur explicite, avec la ligne fautive.)
 
 Les branches `WEB` / `MAGASIN` ne diffèrent que par le code canal → table `CODES_CANAL = {"WEB": "WEB", "MAGASIN": "MAG"}`.
-Dans le corrigé, N+1 et duplication sont traités ensemble (fonction `formater_ligne`).
+N+1 et duplication sont traités ensemble dans le même bonus (fonction `formater_ligne`).
 
 ## Bonus — Index
 
 > Analyse le plan d'exécution (EXPLAIN QUERY PLAN) de la lecture des lignes d'une commande et propose un index.
 
 Ajout dans `base/schema.sql` : `CREATE INDEX idx_ligne_commande_numero ON ligne_commande(numero_commande);`
+
+## Bonus — Commit
+
+```powershell
+git status
+git diff                    # relu fichier par fichier, avec Claude si besoin : « explique-moi ce diff »
+git add -A
+```
+
+> Rédige le message de commit de ces modifications : une ligne de résumé, puis le détail par fichier.
+
+Puis `git commit`. Message attendu, par exemple : « Corrige l'arrondi de TVA de l'export et extrait FraisLivraison ».
+Montrer le retour arrière possible : `git log`, `git switch -` (revenir sur la branche principale), `git diff main`.
 
 ## Pièges fréquents
 
